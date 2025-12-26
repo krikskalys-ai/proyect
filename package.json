@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://krikskalys-ai.github.io/proyect",
   "scripts": {
     "dev": "tsx watch server.ts",
     "build": "vite build",
