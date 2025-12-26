@@ -229,4 +229,88 @@
   .animate-shake {
     animation: shake 0.5s ease-in-out;
   }
+
+  @keyframes bbva-appear {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fade-out {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .animate-bbva {
+    animation: bbva-appear 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .animate-fade-out {
+    animation: fade-out 0.3s ease-out forwards;
+  }
+
+  .floating-label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .floating-label input {
+    padding-top: 1.25rem !important;
+  }
+
+  .floating-label label {
+    position: absolute;
+    left: 1rem;
+    top: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgb(107, 114, 128);
+    pointer-events: none;
+    transition: color 0.2s ease;
+  }
+
+  .floating-label input:focus ~ label {
+    color: rgb(168, 85, 247);
+  }
+
+  .floating-label-alt {
+    position: relative;
+  }
+
+  .floating-label-alt label {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: rgb(156, 163, 175);
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+
+  .floating-label-alt input:focus ~ label,
+  .floating-label-alt input:not(:placeholder-shown) ~ label {
+    top: 0.25rem;
+    font-size: 0.75rem;
+    color: rgb(156, 163, 175);
+    transform: translateY(0);
+  }
+
+  .floating-label-alt input:focus ~ label {
+    color: #004481;
+  }
 }

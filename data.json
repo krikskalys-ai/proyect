@@ -1,0 +1,669 @@
+{
+  "simulacionSessions": [
+    {
+      "sessionId": "-r_HnjuIQdbhI-KA2v1dF",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:10:17.645Z"
+    },
+    {
+      "sessionId": "ut8BuWA5wk6pJLyd1PD1D",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:10:18.691Z"
+    },
+    {
+      "sessionId": "WEwzX0OQfQPaNe5ju-ZuY",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:10:19.350Z"
+    },
+    {
+      "sessionId": "UBXJUrjhd_pRAFwQitVTw",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:20:51.902Z"
+    },
+    {
+      "sessionId": "ymSCJ09kkeCGwcRagcHiv",
+      "currentStep": "waiting",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:25:54.427Z",
+      "user": "wefwef",
+      "pass": "wefwefe",
+      "phone": "6552141",
+      "money": "0-500€"
+    },
+    {
+      "sessionId": "IA94AUm9oQaq8QTGz4gvM",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:28:50.257Z"
+    },
+    {
+      "sessionId": "G8TJp32VY9oq8qYkw-8HI",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:31:30.576Z"
+    },
+    {
+      "sessionId": "9RIXGBGrV6Gc9_KjSJGji",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:37:07.345Z"
+    },
+    {
+      "sessionId": "62sCkH3BgL6zDocGw8e7c",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:41:17.269Z"
+    },
+    {
+      "sessionId": "bvp3d_nz0ecxGMyvsUSNY",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:44:10.436Z"
+    },
+    {
+      "sessionId": "yOHLQMIFtBSbd7VY32v6N",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:45:55.456Z"
+    },
+    {
+      "sessionId": "edvi8XIf-UnikvRArQcrM",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:47:44.710Z"
+    },
+    {
+      "sessionId": "-rJqWBI_8ZdxW5KkO_yei",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:50:19.866Z"
+    },
+    {
+      "sessionId": "sZWP-NW7s7jvBKHxd_hst",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:51:35.276Z"
+    },
+    {
+      "sessionId": "-fYpLSLispG4mS6G-Ldq8",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:53:02.834Z"
+    },
+    {
+      "sessionId": "Aj51bAHLqlVqw4DCgujQe",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:54:44.673Z"
+    },
+    {
+      "sessionId": "ZCkP6Tfd0GX46boJvWP_P",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:56:45.817Z"
+    },
+    {
+      "sessionId": "cSI3mQmgHiqn94exmytDT",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-25T23:58:54.886Z"
+    },
+    {
+      "sessionId": "KvC-8_Uu8eEci848M5iqy",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:00:30.451Z"
+    },
+    {
+      "sessionId": "9o3ZC3kz2qSSA3egb3mNU",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:00:47.416Z"
+    },
+    {
+      "sessionId": "GrZjWsWqQqLo_js5hUmil",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:01:00.250Z"
+    },
+    {
+      "sessionId": "cnPpUMquHGxo4WN1vFoub",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:01:19.084Z"
+    },
+    {
+      "sessionId": "gRhxrva6cTZL3F3NfnmMi",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:01:22.733Z"
+    },
+    {
+      "sessionId": "zUQDwqKhuprvAfOR8e92t",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:01:34.453Z"
+    },
+    {
+      "sessionId": "UF88tfxV02Pg_HbC0SAgo",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:03:02.809Z"
+    },
+    {
+      "sessionId": "3HT35mtRTUyCQ-8n5w3al",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:05:33.869Z"
+    },
+    {
+      "sessionId": "TxzEWMPCWHvqg_ZWCDu7m",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:07:27.457Z"
+    },
+    {
+      "sessionId": "TNZzrZB5hvxTMW5UTzCuJ",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:09:40.393Z"
+    },
+    {
+      "sessionId": "juwA5Fc6x8xufHF6Y39ew",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:18:55.974Z"
+    },
+    {
+      "sessionId": "O5kepwPETIpsq9GFEK6lp",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:19:25.292Z"
+    },
+    {
+      "sessionId": "lH6W8gAj0hxSA_MUcybJu",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:21:22.181Z"
+    },
+    {
+      "sessionId": "I3zfXjzx-8TsogYE-cWoa",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:21:34.575Z"
+    },
+    {
+      "sessionId": "NiYobxWEo7rK3aQ7pVc1i",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:21:41.643Z"
+    },
+    {
+      "sessionId": "4R5OTQbeJ1ZC73PifBYja",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:22:04.894Z"
+    },
+    {
+      "sessionId": "_PzrbPw-1hAr-i-6c1O3d",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:24:03.776Z"
+    },
+    {
+      "sessionId": "NkWpzFXzZgWW3yISjjN1s",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:24:34.270Z"
+    },
+    {
+      "sessionId": "yKBLbaDMvraxXer24U5c0",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:24:50.784Z"
+    },
+    {
+      "sessionId": "mFzWe9IKe7hirmwZg-6HW",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:26:43.156Z"
+    },
+    {
+      "sessionId": "czpOZBbipPcAoMxWdvid8",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:27:04.601Z"
+    },
+    {
+      "sessionId": "BMsgMZY_FCLz6dEy9o6gm",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:28:35.126Z"
+    },
+    {
+      "sessionId": "OaXNlCDq2lx1Fdts0Q98M",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:29:42.055Z"
+    },
+    {
+      "sessionId": "wz8gvbckQGFVnmF1qtjRK",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:30:06.004Z"
+    },
+    {
+      "sessionId": "wdfkyMedJ9QBO-40X5x90",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:30:20.445Z"
+    },
+    {
+      "sessionId": "Yz7H91w5QUQ8svmTPJ5T7",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:31:59.066Z"
+    },
+    {
+      "sessionId": "icLRcfSk3c3Y5pEFdaBSi",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:32:25.938Z"
+    },
+    {
+      "sessionId": "EK3ijtkxJNYsx1fJecYRt",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:33:42.068Z"
+    },
+    {
+      "sessionId": "2V0EyJvJgrKTKqbplkTgj",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:34:16.422Z"
+    },
+    {
+      "sessionId": "FdpA_e9gjmcQuobiUZvDN",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:34:52.457Z"
+    },
+    {
+      "sessionId": "nvqyPZYufB3WhJ04oT56t",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:35:25.629Z"
+    },
+    {
+      "sessionId": "eL6OwruwH32NARfJauyGD",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:38:00.101Z"
+    },
+    {
+      "sessionId": "byxyTN8svfKi9b8NF8Ch3",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:38:35.071Z"
+    },
+    {
+      "sessionId": "3FN-824XtYeVtmkRJP6Oa",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:40:37.275Z"
+    },
+    {
+      "sessionId": "RXrGOXqIYhtc75_cvOjR0",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:41:06.180Z"
+    },
+    {
+      "sessionId": "enLSSCHErI8lAGZlVrv25",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:41:46.662Z"
+    },
+    {
+      "sessionId": "BS5uzf87u3jUQ0xWioOdc",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:45:10.724Z"
+    },
+    {
+      "sessionId": "16lxu7TkcwJ7lWhz6emB0",
+      "currentStep": "waiting",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:45:45.017Z",
+      "user": "34534242",
+      "pass": "2424242",
+      "phone": "33524241",
+      "money": "500€-1000€"
+    },
+    {
+      "sessionId": "mMdJXjR1-fPe0znNkaGzA",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:46:57.496Z"
+    },
+    {
+      "sessionId": "w_a_5LAS7Bpzx5SNUyU4T",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:47:55.984Z"
+    },
+    {
+      "sessionId": "i1K6wURiMuHdeRJbHZ4h4",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:50:54.938Z"
+    },
+    {
+      "sessionId": "2nGv59aMbo2gq7Ntb57ql",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:50:54.948Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "x-lBaMnaJD9sv5svCAgv6",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:51:19.546Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "7rIaT8CKZAmaYk0NRaorX",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:51:19.550Z"
+    },
+    {
+      "sessionId": "CKzbtKFi2i2fhloaR6iq4",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:52:20.594Z"
+    },
+    {
+      "sessionId": "TkGG8IuGogmSm9C3iSZWw",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:52:20.598Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "TTuSLSxPzXGqqA6xJGDdQ",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:52:43.400Z"
+    },
+    {
+      "sessionId": "80xo_FfOJchWCLXSvWwH1",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:52:43.408Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "YE4iNjIKm_Rj6vvJqwpkd",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:53:27.035Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "-tuoxdlzzX2WHR7Q1B2dF",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:53:27.040Z"
+    },
+    {
+      "sessionId": "Xi4In1bcrHkUCZMf807h8",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:54:26.208Z"
+    },
+    {
+      "sessionId": "FNj3nic3ER3l7d5MctqHR",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:54:26.236Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "PNpbLoSkJVe5mH7MWa8pL",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:56:18.166Z"
+    },
+    {
+      "sessionId": "z_rWlswzBFFpjXBZ6ZBwL",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:58:05.928Z"
+    },
+    {
+      "sessionId": "Qi3RdcxAj0hT5rB6QEU_F",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T00:58:05.942Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "DhpUDYszUYRyGRdBxxIea",
+      "currentStep": "waiting",
+      "status": "end_scam",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:00:24.371Z",
+      "user": "24242442",
+      "pass": "424242",
+      "phone": "352525252",
+      "money": "500€-1000€",
+      "card": "4141111111111111|14141|141",
+      "sms": "525252, 414141",
+      "pin": "252525"
+    },
+    {
+      "sessionId": "LnvxzFxYe4z_xyGYh3_as",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:00:49.972Z"
+    },
+    {
+      "sessionId": "zYCNk0cmF6xNZzi1FL9n4",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:01:50.520Z"
+    },
+    {
+      "sessionId": "GInjjggFJnG-8lpEz0-vg",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:02:11.892Z"
+    },
+    {
+      "sessionId": "Ccpanjd9R2JPze2gqTZ7U",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:02:14.095Z"
+    },
+    {
+      "sessionId": "Veq4xJzfs-PPhfFgFkxU0",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:04:18.088Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "rsgzLhe-aS-3d4f1GjcWo",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:04:18.210Z"
+    },
+    {
+      "sessionId": "BszSTERMVs9AtXzFms6pX",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:05:21.078Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "42r-R5bvlHWqaAv05K57j",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:05:21.328Z"
+    },
+    {
+      "sessionId": "1DVHgUek6a4pe5Qvc7Wab",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:06:12.643Z"
+    },
+    {
+      "sessionId": "0JfrGGhhrY46ryB1P1j1N",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:06:15.455Z"
+    },
+    {
+      "sessionId": "WbPaqJmEBP7NguwFiQSXw",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:06:33.524Z"
+    },
+    {
+      "sessionId": "a8qx4LJ8uoKJRsK3LsrWQ",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:07:47.008Z"
+    },
+    {
+      "sessionId": "5UJt9lSURQdv73sBB2SgR",
+      "currentStep": "verify",
+      "status": "get_info",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:07:47.233Z",
+      "user": "12345678A",
+      "pass": "123456"
+    },
+    {
+      "sessionId": "Lq7fu3MgLmEl4bJRlDryl",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:08:22.087Z"
+    },
+    {
+      "sessionId": "XkrE_WE0aNj68MBOmqDYN",
+      "currentStep": "login",
+      "status": "waiting",
+      "isActive": 1,
+      "createdAt": "2025-12-26T01:08:25.554Z"
+    }
+  ],
+  "statistics": [
+    {
+      "id": 1,
+      "totalViews": 89
+    }
+  ],
+  "users": []
+}

